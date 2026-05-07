@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学校国旗护卫队</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    color: #333;
+    line-height: 1.7;
+  }
+
+  /* 顶部导航 */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 40px; height: 64px;
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+    z-index: 100;
+  }
+  .logo { font-size: 20px; font-weight: 700; color: #c41e3a; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: #555; font-size: 15px;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: #c41e3a; }
+
+  /* 英雄区域 */
+  .hero {
+    margin-top: 64px;
+    height: 520px;
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 60%, #1a1a2e 100%);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center; color: #fff;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.03)" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,208C1248,224,1344,192,1392,176L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"/></svg>') no-repeat bottom;
+    background-size: cover;
+  }
+  .hero h1 { font-size: 48px; font-weight: 700; letter-spacing: 8px; position: relative; }
+  .hero .subtitle { font-size: 18px; margin-top: 16px; opacity: 0.85; letter-spacing: 4px; position: relative; }
+  .hero .stars { font-size: 40px; position: relative; }
+
+  /* 通用 section */
+  section { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+  .section-title {
+    text-align: center; font-size: 30px; font-weight: 700;
+    color: #c41e3a; margin-bottom: 48px; position: relative;
+  }
+  .section-title::after {
+    content: ''; display: block;
+    width: 48px; height: 3px; background: #c41e3a;
+    margin: 12px auto 0;
+  }
+
+  /* 关于我们 */
+  .about-content {
+    display: flex; gap: 48px; align-items: center; flex-wrap: wrap;
+  }
+  .about-text { flex: 1; min-width: 280px; }
+  .about-text p { margin-bottom: 16px; color: #555; text-indent: 2em; }
+  .about-image {
+    flex: 1; min-width: 280px; height: 320px;
+    background: linear-gradient(135deg, #c41e3a, #8b0000);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 80px;
+  }
+
+  /* 队员风采 */
+  .members-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 24px;
+  }
+  .member-card {
+    text-align: center; padding: 24px 16px;
+    border-radius: 12px; transition: all 0.3s;
+  }
+  .member-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.1); transform: translateY(-4px); }
+  .member-avatar {
+    width: 100px; height: 100px; border-radius: 50%;
+    background: #eee; margin: 0 auto 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; color: #c41e3a;
+  }
+  .member-name { font-size: 17px; font-weight: 600; }
+  .member-role { font-size: 13px; color: #888; margin-top: 4px; }
+  .member-motto { font-size: 13px; color: #aaa; margin-top: 8px; font-style: italic; }
+
+  /* 活动 */
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 8px; top: 0; bottom: 0;
+    width: 2px; background: #ddd;
+  }
+  .timeline-item { position: relative; margin-bottom: 36px; }
+  .timeline-item::before {
+    content: ''; position: absolute;
+    left: -28px; top: 6px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: #c41e3a; border: 2px solid #fff;
+    box-shadow: 0 0 0 2px #c41e3a;
+  }
+  .timeline-date { font-size: 13px; color: #c41e3a; font-weight: 600; }
+  .timeline-title { font-size: 18px; font-weight: 600; margin: 4px 0; }
+  .timeline-desc { font-size: 14px; color: #777; }
+
+  /* 底部 */
+  footer {
+    background: #1a1a2e; color: #888;
+    text-align: center; padding: 32px; font-size: 14px;
+  }
+
+  /* 响应式 */
+  @media (max-width: 768px) {
+    .navbar { padding: 0 20px; }
+    .nav-links { gap: 16px; }
+    .hero h1 { font-size: 32px; letter-spacing: 4px; }
+    section { padding: 48px 20px; }
+    .about-content { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 导航 -->
+<nav class="navbar">
+  <div class="logo">★ 国旗护卫队</div>
+  <ul class="nav-links">
+    <li><a href="#about">关于我们</a></li>
+    <li><a href="#members">队员风采</a></li>
+    <li><a href="#activities">队内活动</a></li>
+    <li><a href="#contact">联系我们</a></li>
+  </ul>
+</nav>
+
+<!-- 英雄区 -->
+<header class="hero">
+  <div class="stars">★★★★★</div>
+  <h1>国旗护卫队</h1>
+  <p class="subtitle">以青春之名 · 护国旗之荣光</p>
+</header>
+
+<!-- 关于我们 -->
+<section id="about">
+  <h2 class="section-title">关于我们</h2>
+  <div class="about-content">
+    <div class="about-text">
+      <p>国旗护卫队成立于 2015 年，是由校团委直接指导的学生组织。作为学校爱国主义教育的重要阵地，我们以护卫国旗为使命，以弘扬爱国精神为己任。</p>
+      <p>每周一清晨，当第一缕阳光洒向校园，国旗护卫队的队员们早已整装待发。整齐的步伐、挺拔的身姿、庄严的敬礼——我们用每一个动作诠释着对祖国的热爱与忠诚。</p>
+      <p>队内实行半军事化管理，坚持日常队列训练、体能训练和政治学习。在这里，我们不仅锻炼了体魄，更磨砺了意志，收获了深厚的战友情谊。</p>
+    </div>
+    <div class="about-image">🇨🇳</div>
+  </div>
+</section>
+
+<!-- 队员风采 -->
+<section id="members" style="background: #f9f9f9; max-width: none;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <h2 class="section-title">队员风采</h2>
+    <div class="members-grid">
+      <div class="member-card">
+        <div class="member-avatar">👤</div>
+        <div class="member-name">张队长</div>
+        <div class="member-role">队长 / 旗手</div>
+        <div class="member-motto">"守护国旗，无上光荣"</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">👤</div>
+        <div class="member-name">李明</div>
+        <div class="member-role">副队长 / 护旗手</div>
+        <div class="member-motto">"以我火红青春，谱写国旗礼赞"</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">👤</div>
+        <div class="member-name">王红</div>
+        <div class="member-role">指导员</div>
+        <div class="member-motto">"热爱祖国，忠于信仰"</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">👤</div>
+        <div class="member-name">赵阳</div>
+        <div class="member-role">护旗手</div>
+        <div class="member-motto">"正步走出青春力量"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 队内活动 -->
+<section id="activities">
+  <h2 class="section-title">队内活动</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-date">每周一</div>
+      <div class="timeline-title">升旗仪式</div>
+      <div class="timeline-desc">清晨 7:00 在操场举行庄严的升旗仪式，全体队员准时集合执行升旗任务。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">每周三、周五</div>
+      <div class="timeline-title">队列训练</div>
+      <div class="timeline-desc">下午 17:30-19:00 在操场进行队列动作、正步走、升旗流程等专项训练。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">每月第一周</div>
+      <div class="timeline-title">爱国主义教育学习</div>
+      <div class="timeline-desc">组织观看红色影片、学习国旗法及国歌法、开展主题讨论会。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">重大节日</div>
+      <div class="timeline-title">主题升旗活动</div>
+      <div class="timeline-desc">国庆节、五四青年节、开学典礼、校庆日等重要节点承担升旗任务。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 联系我们 -->
+<footer id="contact">
+  <p>学校国旗护卫队 · 招新QQ群：123456789 · 指导老师：李老师</p>
+  <p style="margin-top:8px;">© 2024 国旗护卫队 版权所有</p>
+</footer>
+
+</body>
+</html>
